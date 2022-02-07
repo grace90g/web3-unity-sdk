@@ -3,6 +3,7 @@ using Moralis.SolanaApi.Interfaces;
 using Moralis.SolanaApi.Models;
 using RestSharp;
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace Moralis.SolanaApi.Api
@@ -62,6 +63,8 @@ namespace Moralis.SolanaApi.Api
 			// Verify the required parameter 'pairAddress' is set
 			if (address == null) throw new ApiException(400, "Missing required parameter 'address' when calling Balance");
 
+			var headerParams = new Dictionary<String, String>();
+
 			var path = "/account/{network}/{address}/balance";
 			path = path.Replace("{" + "network" + "}", ApiClient.ParameterToString(network.ToString()));
 			path = path.Replace("{" + "address" + "}", ApiClient.ParameterToString(address));
@@ -69,7 +72,7 @@ namespace Moralis.SolanaApi.Api
 			// Authentication setting, if any
 			String[] authSettings = new String[] { "ApiKeyAuth" };
 
-			IRestResponse response = (IRestResponse)(await ApiClient.CallApi(path, Method.GET, null, null, null, null, null, authSettings));
+			IRestResponse response = (IRestResponse)(await ApiClient.CallApi(path, Method.GET, null, null, headerParams, null, null, authSettings));
 
 			if (((int)response.StatusCode) >= 400)
 				throw new ApiException((int)response.StatusCode, "Error calling Balance: " + response.Content, response.Content);
@@ -80,10 +83,12 @@ namespace Moralis.SolanaApi.Api
 
 		}
 
-		public async Task<SplTokenBalanace> GetSplTokens(NetworkTypes network, string address)
+		public async Task<List<SplTokenBalanace>> GetSplTokens(NetworkTypes network, string address)
 		{
 			// Verify the required parameter 'pairAddress' is set
 			if (address == null) throw new ApiException(400, "Missing required parameter 'address' when calling GetSplTokens");
+
+			var headerParams = new Dictionary<String, String>();
 
 			var path = "/account/{network}/{address}/tokens";
 			path = path.Replace("{" + "network" + "}", ApiClient.ParameterToString(network.ToString()));
@@ -92,20 +97,22 @@ namespace Moralis.SolanaApi.Api
 			// Authentication setting, if any
 			String[] authSettings = new String[] { "ApiKeyAuth" };
 
-			IRestResponse response = (IRestResponse)(await ApiClient.CallApi(path, Method.GET, null, null, null, null, null, authSettings));
+			IRestResponse response = (IRestResponse)(await ApiClient.CallApi(path, Method.GET, null, null, headerParams, null, null, authSettings));
 
 			if (((int)response.StatusCode) >= 400)
 				throw new ApiException((int)response.StatusCode, "Error calling GetSplTokens: " + response.Content, response.Content);
 			else if (((int)response.StatusCode) == 0)
 				throw new ApiException((int)response.StatusCode, "Error calling GetSplTokens: " + response.ErrorMessage, response.ErrorMessage);
 
-			return (SplTokenBalanace)ApiClient.Deserialize(response.Content, typeof(SplTokenBalanace), response.Headers);
+			return (List<SplTokenBalanace>)ApiClient.Deserialize(response.Content, typeof(List<SplTokenBalanace>), response.Headers);
 		}
 
-		public async Task<SplNft> GetNFTs(NetworkTypes network, string address)
+		public async Task<List<SplNft>> GetNFTs(NetworkTypes network, string address)
         {
 			// Verify the required parameter 'pairAddress' is set
 			if (address == null) throw new ApiException(400, "Missing required parameter 'address' when calling GetNFTs");
+
+			var headerParams = new Dictionary<String, String>();
 
 			var path = "/account/{network}/{address}/nft";
 			path = path.Replace("{" + "network" + "}", ApiClient.ParameterToString(network.ToString()));
@@ -114,20 +121,22 @@ namespace Moralis.SolanaApi.Api
 			// Authentication setting, if any
 			String[] authSettings = new String[] { "ApiKeyAuth" };
 
-			IRestResponse response = (IRestResponse)(await ApiClient.CallApi(path, Method.GET, null, null, null, null, null, authSettings));
+			IRestResponse response = (IRestResponse)(await ApiClient.CallApi(path, Method.GET, null, null, headerParams, null, null, authSettings));
 
 			if (((int)response.StatusCode) >= 400)
 				throw new ApiException((int)response.StatusCode, "Error calling GetNFTs: " + response.Content, response.Content);
 			else if (((int)response.StatusCode) == 0)
 				throw new ApiException((int)response.StatusCode, "Error calling GetNFTs: " + response.ErrorMessage, response.ErrorMessage);
 
-			return (SplNft)ApiClient.Deserialize(response.Content, typeof(SplNft), response.Headers);
+			return (List<SplNft>)ApiClient.Deserialize(response.Content, typeof(List<SplNft>), response.Headers);
 		}
 
 		public async Task<Portfolio> GetPortfolio(NetworkTypes network, string address)
         {
 			// Verify the required parameter 'pairAddress' is set
 			if (address == null) throw new ApiException(400, "Missing required parameter 'address' when calling GetPortfolio");
+
+			var headerParams = new Dictionary<String, String>();
 
 			var path = "/account/{network}/{address}/portfolio";
 			path = path.Replace("{" + "network" + "}", ApiClient.ParameterToString(network.ToString()));
@@ -136,7 +145,7 @@ namespace Moralis.SolanaApi.Api
 			// Authentication setting, if any
 			String[] authSettings = new String[] { "ApiKeyAuth" };
 
-			IRestResponse response = (IRestResponse)(await ApiClient.CallApi(path, Method.GET, null, null, null, null, null, authSettings));
+			IRestResponse response = (IRestResponse)(await ApiClient.CallApi(path, Method.GET, null, null, headerParams, null, null, authSettings));
 
 			if (((int)response.StatusCode) >= 400)
 				throw new ApiException((int)response.StatusCode, "Error calling GetPortfolio: " + response.Content, response.Content);

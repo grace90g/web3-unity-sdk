@@ -73,25 +73,50 @@ namespace Moralis.SolanaApi.Client
             UpdateParamsForAuth(queryParams, headerParams, authSettings);
 
             // add default header, if any
-            foreach (var defaultHeader in _defaultHeaderMap)
-                request.AddHeader(defaultHeader.Key, defaultHeader.Value);
+            if (_defaultHeaderMap != null)
+            {
+                foreach (var defaultHeader in _defaultHeaderMap)
+                {
+                    request.AddHeader(defaultHeader.Key, defaultHeader.Value);
+                }
+            }
 
             // add header parameter, if any
-            foreach (var param in headerParams)
-                request.AddHeader(param.Key, param.Value);
+            if (headerParams != null)
+            {
+                foreach (var param in headerParams)
+                {
+                    request.AddHeader(param.Key, param.Value);
+                }
+            }
 
             // add query parameter, if any
-            foreach (var param in queryParams)
-                request.AddParameter(param.Key, param.Value, ParameterType.QueryString);
+            if (queryParams != null)
+            {
+                foreach (var param in queryParams)
+                {
+                    request.AddParameter(param.Key, param.Value, ParameterType.QueryString);
+                }
+            }
 
             // add form parameter, if any
-            foreach (var param in formParams)
-                request.AddParameter(param.Key, param.Value, ParameterType.QueryString);
+            if (formParams != null)
+            {
+                foreach (var param in formParams)
+                {
+                    request.AddParameter(param.Key, param.Value, ParameterType.QueryString);
+                }
+            }
 
             // add file parameter, if any
-            foreach (var param in fileParams)
-                request.AddFile(param.Value.Name, param.Value.Writer, param.Value.FileName, param.Value.ContentLength, param.Value.ContentType);
-            //request.AddFile(param.Value.Name, param.Value.Writer, param.Value.FileName, param.Value.ContentType);
+            if (formParams != null)
+            {
+                foreach (var param in fileParams)
+                {
+                    request.AddFile(param.Value.Name, param.Value.Writer, param.Value.FileName, param.Value.ContentLength, param.Value.ContentType);
+                }
+                //request.AddFile(param.Value.Name, param.Value.Writer, param.Value.FileName, param.Value.ContentType);
+            }
 
             if (postBody != null) // http body (model) parameter
                 request.AddParameter("application/json", postBody, ParameterType.RequestBody);

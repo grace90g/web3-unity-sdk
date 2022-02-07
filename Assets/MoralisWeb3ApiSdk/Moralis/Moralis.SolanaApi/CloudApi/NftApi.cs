@@ -1,7 +1,10 @@
 ﻿using Moralis.SolanaApi.Client;
 using Moralis.SolanaApi.Interfaces;
 using Moralis.SolanaApi.Models;
+using Newtonsoft.Json;
+using RestSharp;
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace Moralis.SolanaApi.CloudApi
@@ -57,9 +60,31 @@ namespace Moralis.SolanaApi.CloudApi
 		public ApiClient ApiClient { get; set; }
 
 
-		public Task<NftMetadata> GetNFTMetadata(NetworkTypes network, string address)
+		public async Task<NftMetadata> GetNFTMetadata(NetworkTypes network, string address)
 		{
-			throw new NotImplementedException();
+			// Verify the required parameter 'pairAddress' is set
+			if (address == null) throw new ApiException(400, "Missing required parameter 'address' when calling GetNFTMetadata");
+
+			var postBody = new Dictionary<String, String>();
+			var headerParams = new Dictionary<String, String>();
+
+			var path = "/functions/sol-getNFTMetadata";
+			postBody.Add("network", ApiClient.ParameterToString(network.ToString()));
+			if (address != null) postBody.Add("address", ApiClient.ParameterToString(address));
+			
+			// Authentication setting, if any
+			String[] authSettings = new String[] { "ApiKeyAuth" };
+
+			string bodyData = postBody.Count > 0 ? JsonConvert.SerializeObject(postBody) : null;
+
+			IRestResponse response = (IRestResponse)(await ApiClient.CallApi(path, Method.POST, null, bodyData, headerParams, null, null, authSettings));
+
+			if (((int)response.StatusCode) >= 400)
+				throw new ApiException((int)response.StatusCode, "Error calling GetNFTMetadata: " + response.Content, response.Content);
+			else if (((int)response.StatusCode) == 0)
+				throw new ApiException((int)response.StatusCode, "Error calling GetNFTMetadata: " + response.ErrorMessage, response.ErrorMessage);
+
+			return ((CloudFunctionResult<NftMetadata>)ApiClient.Deserialize(response.Content, typeof(CloudFunctionResult<NftMetadata>), response.Headers)).Result;
 		}
 	}
 }
