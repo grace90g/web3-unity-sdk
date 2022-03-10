@@ -9,7 +9,14 @@
   "licensesUrl": "https://github.com/ethereum-boilerplate/ethereum-unity-boilerplate/blob/main/LICENSE.md",
   "dependencies": {
     "com.unity.nuget.newtonsoft-json": "2.0.0"
- },
+  },
+  "samples": [
+	{
+		"displayName": "Moralis Sdk Demo Application",
+		"description": "Contains a sample application that show how to use the Moralis SDK within a Unity Application.",
+		"path": "Samples~/MoralisSdkDemo"
+	}
+ ],
  "keywords": [
     "Moralis",
     "Ethereum",
