@@ -1,4 +1,4 @@
-﻿
+﻿#if UNITY_EDITOR
 using UnityEngine;
 using UnityEditor;
 using UnityEditor.PackageManager;
@@ -52,15 +52,20 @@ namespace MoralisWeb3ApiSdk.Editor
 
             var sourceFolder = Path.GetFullPath("Packages/io.moralis.metaversesdk/Resources/WebGLTemplates/MoralisWebGL");
 
-            Debug.Log($"Copying template from {sourceFolder}...");
+            if (!Directory.Exists(destinationFolder))
+            {
+                Debug.Log($"Copying template from {sourceFolder} ...");
+                Directory.CreateDirectory(destinationFolder);
 
-            FileUtil.ReplaceDirectory(sourceFolder, destinationFolder);
+                // Perform the copy
+                FileUtil.ReplaceDirectory(sourceFolder, destinationFolder);
+            }
 
             AssetDatabase.Refresh();
 
             Debug.Log($"Setting webgl template, old was = {PlayerSettings.WebGL.template}");
 
-            PlayerSettings.WebGL.template = "PROJECT:MyTemplateName";
+            PlayerSettings.WebGL.template = "MoralisWebGL";
 
             Debug.Log($"Set webgl template to {PlayerSettings.WebGL.template}");
         }
@@ -144,3 +149,4 @@ namespace MoralisWeb3ApiSdk.Editor
         }
     }
 }
+#endif
