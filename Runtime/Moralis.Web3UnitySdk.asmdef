@@ -2,14 +2,14 @@
     "name": "Moralis.Web3UnitySdk",
     "rootNamespace": "",
     "references": [
-        "Moralis.DotnetSdk",
-        "UniTask",
+        "Moralis.Dotnet.SDK.UniTask",
         "Nethereum",
+        "UniTask",
         "WalletConnectSharp.Unity"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
-    "allowUnsafeCode": true,
+    "allowUnsafeCode": false,
     "overrideReferences": false,
     "precompiledReferences": [],
     "autoReferenced": true,
