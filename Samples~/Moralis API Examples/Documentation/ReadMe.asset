@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ReadMe
   m_EditorClassIdentifier: 
   icon: {fileID: 2800000, guid: c6385d8f53e18a64f8561ca55d585ab0, type: 3}
-  title: Web3 Unity SDK Examples
+  title: Moralis API Examples
   sections:
   - heading: What is Moralis?
     subheading: Moralis
@@ -45,8 +45,8 @@ MonoBehaviour:
     text: Play the scene and enjoy!
     linkText: 
     url: 
-    pingObjectName: Authentication Example
-    pingObjectPath: Assets/Moralis/path/to/the/Scene.unity
+    pingObjectName: Example_Authentication_01
+    pingObjectPath: Assets/Samples/Moralis Web3 Unity SDK/1.2.0/Moralis API Examples/Examples/API/Moralis/Example_Authentication_01/Example_Authentication_01.unity
   - heading: Need Help?
     subheading: 
     text: Contact us in the Moralis Forum.
