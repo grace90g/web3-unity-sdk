@@ -9,7 +9,8 @@ namespace MoralisUnity.Examples.AuthenticationKitDemo
 	/// Moralis "kits" each provide drag-and-drop functionality for developers.
 	/// Developers add a kit at edit-time to give additional runtime functionality for users.
 	///
-	/// This <see cref="Example_AuthenticationKit"/> class demonstrates usage.
+	/// This <see cref="Example_AuthenticationKitEvents"/> class demonstrates usage, including
+	/// the Unity Inspector Window for observing events.
 	/// 
 	/// </summary>
 	public class Example_AuthenticationKit : MonoBehaviour
@@ -27,19 +28,19 @@ namespace MoralisUnity.Examples.AuthenticationKitDemo
 		}
 		
 		
-		protected void Start()
+		protected async void Start()
 		{
 			// Optionally, The Example_AuthenticationKit can trigger
 			// initialization for advanced use cases
 			if (!_authenticationKit.WillInitializeOnStart)
 			{
-				_authenticationKit.Controller.InitializeAsync();
+				await _authenticationKit.Controller.InitializeAsync();
 			}
 		}
 
 		
 		//  Event Handlers --------------------------------
-		private async void AuthenticationKit_OnStateChanged(AuthenticationKitState authenticationKitState)
+		private void AuthenticationKit_OnStateChanged(AuthenticationKitState authenticationKitState)
 		{
 			//Debug.Log($"AuthenticationKit_OnStateChanged(), {authenticationKitState}");
 
